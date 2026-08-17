@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPwise - Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-header">
+      <span class="logo-icon">📈</span> SIPwise
+      <p class="tagline">Calculate your wealth, plan your future</p>
+    </div>
+    
+    <div class="auth-card register-card">
+      <h2>Create your account</h2>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" autocomplete="new-password" required>
+          <p class="input-hint">At least 8 characters</p>
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <input id="reg-confirm" type="password" required>
+        </div>
+        <div class="form-error-msg" id="reg-error"></div>
+        <button type="submit" id="reg-btn" class="btn btn-primary btn-lg">Create Account</button>
+      </form>
+      <p class="form-footer">Already have an account? <a href="/">Login</a></p>
+    </div>
+    
+    <div class="auth-footer">
+      Your data stays safe. Passwords are bcrypt hashed.
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

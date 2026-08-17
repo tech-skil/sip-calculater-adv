@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPwise - Calculators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+  <!-- Fixed top navigation -->
+  <nav class="calc-nav">
+    <div class="calc-nav-inner">
+      <!-- Logo -->
+      <div class="calc-logo">📈 SIPwise</div>
+      
+      <!-- Tab switcher (center) -->
+      <div class="nav-tabs" role="tablist">
+        <button id="tab-sip" class="nav-tab active" role="tab" aria-selected="true" 
+                aria-controls="panel-sip" data-tab="sip">SIP</button>
+        <button id="tab-lumpsum" class="nav-tab" role="tab" aria-selected="false"
+                aria-controls="panel-lumpsum" data-tab="lumpsum">Lumpsum</button>
+        <button id="tab-fd" class="nav-tab" role="tab" aria-selected="false"
+                aria-controls="panel-fd" data-tab="fd">Fixed Deposit</button>
+      </div>
+      
+      <!-- User info (right) -->
+      <div class="nav-user">
+        <span class="nav-badge" id="nav-user-badge">Guest</span>
+        <button class="btn btn-ghost btn-sm" id="nav-auth-btn">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Guest banner (shown for guest users) -->
+  <div class="guest-banner" id="guest-banner">
+    <span>👥 You're in Guest Mode — calculations won't be saved.</span>
+    <a href="/" class="guest-banner-link">Login to save history →</a>
+  </div>
+
+  <!-- Main content -->
+  <main class="calc-page">
+    
+    <!-- SIP TAB PANEL -->
+    <div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip">
+      <div class="calc-section">
+        <div class="calc-grid">
+          <!-- Left: Inputs -->
+          <div class="inputs-panel">
+            <h2 class="panel-title">SIP Calculator</h2>
+            <p class="panel-subtitle">Systematic Investment Plan with step-up option</p>
+            
+            <!-- Monthly Investment -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="sip-investment">Monthly Investment</label>
+                <div class="input-value-wrapper" id="sip-investment-wrapper">
+                  <span class="symbol">₹</span>
+                  <input type="number" id="sip-investment" class="value-input"
+                         value="5000" min="100" max="1000000" step="1"
+                         inputmode="numeric" aria-label="Monthly investment amount"
+                         aria-valuemin="100" aria-valuemax="1000000">
+                  <span class="input-error-icon" id="sip-investment-error" aria-hidden="true">⚠</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="sip-investment-range" min="100" max="1000000" step="100"
+                       value="5000" aria-label="Monthly investment slider"
+                       aria-valuemin="100" aria-valuemax="1000000" aria-valuenow="5000">
+              </div>
+              <div class="field-error" id="sip-investment-field-error"></div>
+            </div>
+            
+            <!-- Increase Period -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="sip-increase-period">Increase Period</label>
+                <select id="sip-increase-period" class="select-input"
+                        aria-label="How often to increase SIP amount">
+                  <option value="0" selected>None</option>
+                  <option value="1">Every Month</option>
+                  <option value="3">Every 3 Months</option>
+                  <option value="6">Every 6 Months</option>
+                  <option value="12">Every Year</option>
+                  <option value="24">Every 2 Years</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Increase Percentage (hidden when period = None) -->
+            <div class="input-group" id="sip-increase-percent-group" hidden>
+              <div class="input-row">
+                <label class="input-label" for="sip-increase-pct">% Increase in Investment</label>
+                <div class="input-value-wrapper" id="sip-increase-pct-wrapper">
+                  <input type="number" id="sip-increase-pct" class="value-input"
+                         value="10" min="0" max="100" step="0.5"
+                         inputmode="decimal" aria-label="Percentage increase in investment"
+                         aria-valuemin="0" aria-valuemax="100">
+                  <span class="symbol">%</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="sip-increase-pct-range" min="0" max="100" step="0.5"
+                       value="10" aria-label="Increase percentage slider"
+                       aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+              </div>
+            </div>
+            
+            <!-- Expected Return Rate -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="sip-rate">Expected Return Rate (p.a.)</label>
+                <div class="input-value-wrapper" id="sip-rate-wrapper">
+                  <input type="number" id="sip-rate" class="value-input"
+                         value="12" min="1" max="30" step="0.1"
+                         inputmode="decimal" aria-label="Expected annual return rate"
+                         aria-valuemin="1" aria-valuemax="30">
+                  <span class="symbol">%</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="sip-rate-range" min="1" max="30" step="0.1"
+                       value="12" aria-label="Return rate slider"
+                       aria-valuemin="1" aria-valuemax="30" aria-valuenow="12">
+              </div>
+            </div>
+            
+            <!-- Time Period -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="sip-months">Time Period</label>
+                <div class="input-value-wrapper" id="sip-months-wrapper">
+                  <input type="number" id="sip-months" class="value-input"
+                         value="60" min="1" max="600" step="1"
+                         inputmode="numeric" aria-label="Investment tenure in months"
+                         aria-valuemin="1" aria-valuemax="600">
+                  <span class="symbol">Mo</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="sip-months-range" min="1" max="600" step="1"
+                       value="60" aria-label="Tenure slider"
+                       aria-valuemin="1" aria-valuemax="600" aria-valuenow="60">
+              </div>
+              <p class="tenure-hint" id="sip-years-hint">5.0 Years</p>
+            </div>
+            
+            <!-- Calculate Button -->
+            <button id="sip-calc-btn" class="btn btn-primary btn-lg" onclick="window.SIPCalc.calculate()">
+              Calculate Returns
+            </button>
+          </div>
+          
+          <!-- Right: Results -->
+          <div class="results-panel" id="sip-results" hidden>
+            <div class="results-metrics">
+              <div class="metric-card">
+                <p class="metric-label">Invested Amount</p>
+                <p class="metric-value" id="sip-total-invested">₹0</p>
+              </div>
+              <div class="metric-card">
+                <p class="metric-label">Est. Returns</p>
+                <p class="metric-value returns-value" id="sip-total-returns">₹0</p>
+              </div>
+              <div class="metric-card">
+                <p class="metric-label">Total Value</p>
+                <p class="metric-value highlight" id="sip-total-value">₹0</p>
+              </div>
+            </div>
+            
+            <!-- Donut Chart -->
+            <div class="chart-area">
+              <div class="donut-container">
+                <svg viewBox="0 0 100 100" class="donut-svg" style="transform: rotate(-90deg)">
+                  <!-- Background ring -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="18"/>
+                  <!-- Returns arc (green) -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="18"
+                          stroke-linecap="round"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="sip-returns-arc" style="transition: stroke-dasharray 600ms ease"/>
+                  <!-- Invested arc (blue) -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="18"
+                          stroke-linecap="round"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="sip-invested-arc" style="transition: stroke-dasharray 600ms ease"/>
+                </svg>
+                <div class="donut-center">
+                  <p class="donut-label">Returns</p>
+                  <p class="donut-value" id="sip-returns-pct">0%</p>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #3b82f6"></span>
+                  <span>Invested</span>
+                  <span class="legend-pct" id="sip-invested-pct">0%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #10b981"></span>
+                  <span>Returns</span>
+                  <span class="legend-pct" id="sip-returns-pct-leg">0%</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Save button (logged-in users only) -->
+            <button id="sip-save-btn" class="btn btn-secondary btn-sm save-btn" hidden
+                    onclick="window.SIPCalc.saveToHistory()">
+              💾 Save Calculation
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Breakdown Table -->
+      <div class="table-section" id="sip-table-section" hidden>
+        <div class="table-header">
+          <h3 class="table-title">Period-wise Breakdown</h3>
+          <button class="btn btn-success btn-sm no-print" onclick="window.SIPCalc.downloadPDF()">
+            📥 Download PDF
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table class="calc-table" id="sip-table">
+            <thead>
+              <tr>
+                <th scope="col">Period</th>
+                <th scope="col">Months</th>
+                <th scope="col" class="text-right">Monthly SIP (₹)</th>
+                <th scope="col" class="text-right">Increase %</th>
+                <th scope="col" class="text-right">Period Invested (₹)</th>
+                <th scope="col" class="text-right">Period Returns (₹)</th>
+                <th scope="col" class="text-right">Portfolio Value (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="sip-table-body"></tbody>
+            <tfoot>
+              <tr class="total-footer">
+                <td colspan="4" class="text-right">Grand Total</td>
+                <td class="text-right" id="sip-footer-invested">₹0</td>
+                <td class="text-right" id="sip-footer-returns">₹0</td>
+                <td class="text-right" id="sip-footer-total">₹0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END SIP PANEL -->
+
+    <!-- LUMPSUM TAB PANEL -->
+    <div id="panel-lumpsum" role="tabpanel" aria-labelledby="tab-lumpsum" hidden>
+      <div class="calc-section">
+        <div class="calc-grid">
+          <!-- Left: Inputs -->
+          <div class="inputs-panel">
+            <h2 class="panel-title">Lumpsum Calculator</h2>
+            <p class="panel-subtitle">One-time investment compound growth</p>
+            
+            <!-- Investment Amount -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="ls-investment">Investment Amount</label>
+                <div class="input-value-wrapper" id="ls-investment-wrapper">
+                  <span class="symbol">₹</span>
+                  <input type="number" id="ls-investment" class="value-input"
+                         value="100000" min="500" max="100000000" step="1000"
+                         inputmode="numeric" aria-label="Lumpsum investment amount"
+                         aria-valuemin="500" aria-valuemax="100000000">
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="ls-investment-range" min="500" max="10000000" step="500"
+                       value="100000" aria-label="Investment amount slider"
+                       aria-valuemin="500" aria-valuemax="10000000" aria-valuenow="100000">
+              </div>
+            </div>
+            
+            <!-- Return Rate -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="ls-rate">Expected Return Rate (p.a.)</label>
+                <div class="input-value-wrapper" id="ls-rate-wrapper">
+                  <input type="number" id="ls-rate" class="value-input"
+                         value="12" min="1" max="30" step="0.1"
+                         inputmode="decimal" aria-label="Expected annual return rate"
+                         aria-valuemin="1" aria-valuemax="30">
+                  <span class="symbol">%</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="ls-rate-range" min="1" max="30" step="0.1"
+                       value="12" aria-label="Return rate slider"
+                       aria-valuemin="1" aria-valuemax="30" aria-valuenow="12">
+              </div>
+            </div>
+            
+            <!-- Time Period -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="ls-months">Time Period</label>
+                <div class="input-value-wrapper" id="ls-months-wrapper">
+                  <input type="number" id="ls-months" class="value-input"
+                         value="60" min="1" max="600" step="1"
+                         inputmode="numeric" aria-label="Investment tenure in months"
+                         aria-valuemin="1" aria-valuemax="600">
+                  <span class="symbol">Mo</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="ls-months-range" min="1" max="600" step="1"
+                       value="60" aria-label="Tenure slider"
+                       aria-valuemin="1" aria-valuemax="600" aria-valuenow="60">
+              </div>
+              <p class="tenure-hint" id="ls-years-hint">5.0 Years</p>
+            </div>
+            
+            <button id="ls-calc-btn" class="btn btn-primary btn-lg" onclick="window.LumpsumCalc.calculate()">
+              Calculate Returns
+            </button>
+          </div>
+          
+          <!-- Right: Results -->
+          <div class="results-panel" id="ls-results" hidden>
+            <div class="results-metrics">
+              <div class="metric-card">
+                <p class="metric-label">Invested Amount</p>
+                <p class="metric-value" id="ls-total-invested">₹0</p>
+              </div>
+              <div class="metric-card">
+                <p class="metric-label">Est. Returns</p>
+                <p class="metric-value returns-value" id="ls-total-returns">₹0</p>
+              </div>
+              <div class="metric-card">
+                <p class="metric-label">Total Value</p>
+                <p class="metric-value highlight" id="ls-total-value">₹0</p>
+              </div>
+            </div>
+            <div class="chart-area">
+              <div class="donut-container">
+                <svg viewBox="0 0 100 100" class="donut-svg" style="transform: rotate(-90deg)">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="18"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="18"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="ls-returns-arc" style="transition: stroke-dasharray 600ms ease"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="18"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="ls-invested-arc" style="transition: stroke-dasharray 600ms ease"/>
+                </svg>
+                <div class="donut-center">
+                  <p class="donut-label">Returns</p>
+                  <p class="donut-value" id="ls-returns-pct">0%</p>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #3b82f6"></span>
+                  <span>Invested</span>
+                  <span class="legend-pct" id="ls-invested-pct">0%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #10b981"></span>
+                  <span>Returns</span>
+                  <span class="legend-pct" id="ls-returns-pct-leg">0%</span>
+                </div>
+              </div>
+            </div>
+            <button id="ls-save-btn" class="btn btn-secondary btn-sm save-btn" hidden
+                    onclick="window.LumpsumCalc.saveToHistory()">
+              💾 Save Calculation
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Lumpsum Breakdown Table -->
+      <div class="table-section" id="ls-table-section" hidden>
+        <div class="table-header">
+          <h3 class="table-title">Year-wise Breakdown</h3>
+          <button class="btn btn-success btn-sm no-print" onclick="window.LumpsumCalc.downloadPDF()">
+            📥 Download PDF
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table class="calc-table" id="ls-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col" class="text-right">Opening Value (₹)</th>
+                <th scope="col" class="text-right">Growth This Year (₹)</th>
+                <th scope="col" class="text-right">Portfolio Value (₹)</th>
+                <th scope="col" class="text-right">Effective Return (%)</th>
+              </tr>
+            </thead>
+            <tbody id="ls-table-body"></tbody>
+            <tfoot>
+              <tr class="total-footer">
+                <td colspan="2" class="text-right">Summary</td>
+                <td class="text-right" id="ls-footer-returns">₹0</td>
+                <td class="text-right" id="ls-footer-total">₹0</td>
+                <td class="text-right" id="ls-footer-cagr">0%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END LUMPSUM PANEL -->
+
+    <!-- FD TAB PANEL -->
+    <div id="panel-fd" role="tabpanel" aria-labelledby="tab-fd" hidden>
+      <div class="calc-section">
+        <div class="calc-grid">
+          <!-- Left: Inputs -->
+          <div class="inputs-panel">
+            <h2 class="panel-title">Fixed Deposit Calculator</h2>
+            
+            <!-- FD Type Toggle -->
+            <div class="fd-toggle">
+              <span class="toggle-option" id="fd-toggle-cum">Cumulative</span>
+              <label class="toggle-switch" for="fd-payout-toggle" aria-label="Switch FD type">
+                <input type="checkbox" id="fd-payout-toggle" class="toggle-input">
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-option" id="fd-toggle-payout">Monthly Payout</span>
+            </div>
+            <p class="panel-subtitle" id="fd-subtitle">Interest reinvested quarterly — standard bank FD</p>
+            
+            <!-- Principal -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="fd-principal">Principal Amount</label>
+                <div class="input-value-wrapper" id="fd-principal-wrapper">
+                  <span class="symbol">₹</span>
+                  <input type="number" id="fd-principal" class="value-input"
+                         value="100000" min="1000" max="100000000" step="1000"
+                         inputmode="numeric" aria-label="FD principal amount"
+                         aria-valuemin="1000" aria-valuemax="100000000">
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="fd-principal-range" min="1000" max="10000000" step="1000"
+                       value="100000" aria-label="Principal amount slider"
+                       aria-valuemin="1000" aria-valuemax="10000000" aria-valuenow="100000">
+              </div>
+            </div>
+            
+            <!-- Interest Rate -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="fd-rate">Annual Interest Rate</label>
+                <div class="input-value-wrapper" id="fd-rate-wrapper">
+                  <input type="number" id="fd-rate" class="value-input"
+                         value="6.5" min="1" max="15" step="0.1"
+                         inputmode="decimal" aria-label="Annual interest rate"
+                         aria-valuemin="1" aria-valuemax="15">
+                  <span class="symbol">%</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="fd-rate-range" min="1" max="15" step="0.1"
+                       value="6.5" aria-label="Interest rate slider"
+                       aria-valuemin="1" aria-valuemax="15" aria-valuenow="6.5">
+              </div>
+            </div>
+            
+            <!-- Tenure -->
+            <div class="input-group">
+              <div class="input-row">
+                <label class="input-label" for="fd-months">Tenure</label>
+                <div class="input-value-wrapper" id="fd-months-wrapper">
+                  <input type="number" id="fd-months" class="value-input"
+                         value="12" min="1" max="120" step="1"
+                         inputmode="numeric" aria-label="FD tenure in months"
+                         aria-valuemin="1" aria-valuemax="120">
+                  <span class="symbol">Mo</span>
+                </div>
+              </div>
+              <div class="slider-track">
+                <input type="range" id="fd-months-range" min="1" max="120" step="1"
+                       value="12" aria-label="Tenure slider"
+                       aria-valuemin="1" aria-valuemax="120" aria-valuenow="12">
+              </div>
+              <p class="tenure-hint" id="fd-years-hint">1.0 Years</p>
+            </div>
+            
+            <!-- Compounding Frequency (Cumulative mode only) -->
+            <div class="input-group" id="fd-compounding-group">
+              <div class="input-row">
+                <label class="input-label" for="fd-compounding">Compounding Frequency</label>
+                <select id="fd-compounding" class="select-input" aria-label="Compounding frequency">
+                  <option value="12">Monthly</option>
+                  <option value="4" selected>Quarterly (Standard)</option>
+                  <option value="1">Annually</option>
+                </select>
+              </div>
+            </div>
+            
+            <button id="fd-calc-btn" class="btn btn-primary btn-lg" onclick="window.FDCalc.calculate()">
+              Calculate Returns
+            </button>
+          </div>
+          
+          <!-- Right: Results -->
+          <div class="results-panel" id="fd-results" hidden>
+            <!-- Cumulative Results -->
+            <div id="fd-cumulative-results">
+              <div class="results-metrics">
+                <div class="metric-card">
+                  <p class="metric-label">Principal</p>
+                  <p class="metric-value" id="fd-principal-display">₹0</p>
+                </div>
+                <div class="metric-card">
+                  <p class="metric-label">Interest Earned</p>
+                  <p class="metric-value returns-value" id="fd-interest">₹0</p>
+                </div>
+                <div class="metric-card">
+                  <p class="metric-label">Maturity Amount</p>
+                  <p class="metric-value highlight" id="fd-maturity">₹0</p>
+                </div>
+              </div>
+              <div class="metric-card fd-yield-card">
+                <p class="metric-label">Effective Yield</p>
+                <p class="metric-value highlight" id="fd-yield">0%</p>
+              </div>
+            </div>
+            
+            <!-- Payout Results (shown when payout mode active) -->
+            <div id="fd-payout-results" hidden>
+              <div class="results-metrics">
+                <div class="metric-card">
+                  <p class="metric-label">Principal</p>
+                  <p class="metric-value" id="fd-payout-principal">₹0</p>
+                </div>
+                <div class="metric-card">
+                  <p class="metric-label">Monthly Payout</p>
+                  <p class="metric-value returns-value" id="fd-monthly-payout">₹0</p>
+                </div>
+                <div class="metric-card">
+                  <p class="metric-label">Total Interest</p>
+                  <p class="metric-value highlight" id="fd-total-interest">₹0</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="chart-area">
+              <div class="donut-container">
+                <svg viewBox="0 0 100 100" class="donut-svg" style="transform: rotate(-90deg)">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="18"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="18"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="fd-returns-arc" style="transition: stroke-dasharray 600ms ease"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="18"
+                          stroke-dasharray="0 251.33" stroke-dashoffset="0"
+                          id="fd-invested-arc" style="transition: stroke-dasharray 600ms ease"/>
+                </svg>
+                <div class="donut-center">
+                  <p class="donut-label">Interest</p>
+                  <p class="donut-value" id="fd-returns-pct">0%</p>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #3b82f6"></span>
+                  <span>Principal</span>
+                  <span class="legend-pct" id="fd-invested-pct">0%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="--dot-color: #10b981"></span>
+                  <span>Interest</span>
+                  <span class="legend-pct" id="fd-returns-pct-leg">0%</span>
+                </div>
+              </div>
+            </div>
+            
+            <button id="fd-save-btn" class="btn btn-secondary btn-sm save-btn" hidden
+                    onclick="window.FDCalc.saveToHistory()">
+              💾 Save Calculation
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FD Breakdown Table -->
+      <div class="table-section" id="fd-table-section" hidden>
+        <div class="table-header">
+          <h3 class="table-title" id="fd-table-title">Quarter-wise Breakdown</h3>
+          <button class="btn btn-success btn-sm no-print" onclick="window.FDCalc.downloadPDF()">
+            📥 Download PDF
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table class="calc-table" id="fd-table">
+            <thead id="fd-table-head">
+              <tr>
+                <th scope="col">Period</th>
+                <th scope="col" class="text-right">Opening Balance (₹)</th>
+                <th scope="col" class="text-right">Interest (₹)</th>
+                <th scope="col" class="text-right">Closing Balance (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="fd-table-body"></tbody>
+            <tfoot>
+              <tr class="total-footer">
+                <td colspan="2" class="text-right">Total Interest Earned</td>
+                <td class="text-right" id="fd-footer-interest">₹0</td>
+                <td class="text-right" id="fd-footer-maturity">₹0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END FD PANEL -->
+    
+    <!-- History Section (logged-in users only) -->
+    <section class="history-section" id="history-section" hidden>
+      <h3 class="history-title">📋 Saved Calculations</h3>
+      <div class="history-list" id="history-list">
+        <p class="history-empty">No saved calculations yet.</p>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/sip.js"></script>
+  <script src="/js/lumpsum.js"></script>
+  <script src="/js/fd.js"></script>
+  <script src="/js/calculator.js"></script>
+  <!-- html2pdf for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</body>
+</html>

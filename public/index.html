@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPwise - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-header">
+      <span class="logo-icon">📈</span> SIPwise
+      <p class="tagline">Calculate your wealth, plan your future</p>
+    </div>
+    
+    <div class="auth-cards">
+      <div class="auth-card guest">
+        <div class="guest-icon">👥</div>
+        <h2>Continue as Guest</h2>
+        <p>Explore all three calculators — SIP, Lumpsum & FD — without signing up. No data saved.</p>
+        <a href="/calculator" class="btn btn-secondary btn-lg" id="guest-btn">Start Exploring &rarr;</a>
+        <p class="small-text">No account needed</p>
+      </div>
+
+      <div class="auth-card login-card">
+        <h2>Login to Your Account</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password">
+          </div>
+          <div class="form-error-msg" id="login-error"></div>
+          <button type="submit" id="login-btn" class="btn btn-primary btn-lg">Login</button>
+        </form>
+        <p class="form-footer">New here? <a href="/register">Create an account</a></p>
+      </div>
+    </div>
+    
+    <div class="auth-footer">
+      Your data stays safe. Passwords are bcrypt hashed.
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // On page load, check if already logged in
+    // If so, redirect to /calculator
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/user/me', { credentials: 'include' });
+        if (res.ok) window.location.href = '/calculator';
+      } catch (e) {
+        // Continue showing login page
+      }
+    });
+  </script>
+</body>
+</html>
