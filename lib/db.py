@@ -1,6 +1,7 @@
 # Uses: pip install libsql
 import libsql
 import os
+import tempfile
 
 def get_connection():
     """Create a new Turso database connection."""
@@ -8,8 +9,12 @@ def get_connection():
     token = os.environ.get("TURSO_AUTH_TOKEN", "")
     
     if not url or not token:
-        # Fallback to local SQLite for development
-        conn = libsql.connect("sip_calculator.db")
+        # Fallback to local SQLite for development (or /tmp on Vercel)
+        if os.environ.get("VERCEL"):
+            db_path = os.path.join(tempfile.gettempdir(), "sip_calculator.db")
+        else:
+            db_path = "sip_calculator.db"
+        conn = libsql.connect(db_path)
     else:
         conn = libsql.connect(database=url, auth_token=token)
     

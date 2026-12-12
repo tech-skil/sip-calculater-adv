@@ -20,7 +20,7 @@ app = FastAPI(title="SIP Calculator API", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origin_regex=r"https?://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -172,6 +172,22 @@ async def save_calculation(req: CalculationSaveRequest, request: Request):
         )
         conn.commit()
         return {"message": "Calculation saved successfully"}
+    finally:
+        conn.close()
+
+@app.delete("/api/calculations/{calc_id}")
+async def delete_calculation(calc_id: int, request: Request):
+    user_id = get_current_user_id(request)
+    conn = get_connection()
+    try:
+        # Verify ownership
+        cur = conn.execute("SELECT id FROM calculations WHERE id = ? AND user_id = ?", (calc_id, user_id))
+        if not cur.fetchone():
+            raise HTTPException(status_code=404, detail="Calculation not found or unauthorized")
+        
+        conn.execute("DELETE FROM calculations WHERE id = ? AND user_id = ?", (calc_id, user_id))
+        conn.commit()
+        return {"message": "Deleted successfully"}
     finally:
         conn.close()
 

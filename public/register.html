@@ -3,51 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIPwise - Register</title>
+  <title>InvestSmart — Create Account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          backgroundImage: {
+            'hero': 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
+          }
+        }
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style> body { font-family: 'Inter', sans-serif; } </style>
 </head>
-<body>
-  <div class="auth-page">
-    <div class="auth-header">
-      <span class="logo-icon">📈</span> SIPwise
-      <p class="tagline">Calculate your wealth, plan your future</p>
+<body class="min-h-screen bg-hero flex items-center justify-center px-4 py-12">
+
+  <div class="w-full max-w-md">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="/" class="inline-flex items-center gap-2 text-white text-2xl font-bold">
+        <span class="text-3xl">📈</span> InvestSmart
+      </a>
+      <p class="text-indigo-300 text-sm mt-1">Plan smarter. Invest better.</p>
     </div>
-    
-    <div class="auth-card register-card">
-      <h2>Create your account</h2>
-      <form id="register-form">
-        <div class="form-group">
-          <label for="reg-name">Full Name</label>
-          <input id="reg-name" type="text" autocomplete="name" required>
+
+    <!-- Register Card -->
+    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+      <h2 class="text-gray-900 text-xl font-semibold mb-1">Create your account</h2>
+      <p class="text-gray-400 text-sm mb-6">Join thousands of smart investors</p>
+
+      <form id="register-form" class="space-y-4">
+
+        <div>
+          <label for="reg-name" class="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+          <input id="reg-name" type="text" required autocomplete="name"
+                 placeholder="Jay Sharma"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900
+                        focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400
+                        placeholder-gray-400 transition-all text-sm">
         </div>
-        <div class="form-group">
-          <label for="reg-email">Email Address</label>
-          <input id="reg-email" type="email" autocomplete="email" required>
+
+        <div>
+          <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-1.5">Email Address</label>
+          <input id="reg-email" type="email" required autocomplete="email"
+                 placeholder="you@example.com"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900
+                        focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400
+                        placeholder-gray-400 transition-all text-sm">
         </div>
-        <div class="form-group">
-          <label for="reg-password">Password</label>
-          <input id="reg-password" type="password" autocomplete="new-password" required>
-          <p class="input-hint">At least 8 characters</p>
+
+        <div>
+          <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+          <input id="reg-password" type="password" required autocomplete="new-password"
+                 placeholder="••••••••"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900
+                        focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400
+                        placeholder-gray-400 transition-all text-sm">
+          <p class="text-gray-400 text-xs mt-1">At least 8 characters</p>
         </div>
-        <div class="form-group">
-          <label for="reg-confirm">Confirm Password</label>
-          <input id="reg-confirm" type="password" required>
+
+        <div>
+          <label for="reg-confirm" class="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
+          <input id="reg-confirm" type="password" required autocomplete="new-password"
+                 placeholder="••••••••"
+                 class="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900
+                        focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400
+                        placeholder-gray-400 transition-all text-sm">
         </div>
-        <div class="form-error-msg" id="reg-error"></div>
-        <button type="submit" id="reg-btn" class="btn btn-primary btn-lg">Create Account</button>
+
+        <p id="reg-error" class="hidden text-red-600 text-sm bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+        <button type="submit" id="reg-btn"
+                class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold
+                       transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          Create Account
+        </button>
+
       </form>
-      <p class="form-footer">Already have an account? <a href="/">Login</a></p>
+
+      <p class="text-gray-500 text-sm mt-5 text-center">
+        Already have an account?
+        <a href="/" class="text-indigo-600 font-semibold hover:text-indigo-700">Login</a>
+      </p>
     </div>
-    
-    <div class="auth-footer">
-      Your data stays safe. Passwords are bcrypt hashed.
-    </div>
+
+    <p class="text-white/30 text-xs text-center mt-6">🔒 Passwords are bcrypt-hashed. Your data stays safe.</p>
   </div>
 
-  <script src="/js/config.js"></script>
-  <script src="/js/auth.js"></script>
+  <!-- Toast -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="/js/config.js?v=3"></script>
+  <script src="/js/utils.js?v=3"></script>
+  <script src="/js/auth.js?v=3"></script>
 </body>
 </html>
