@@ -54,25 +54,35 @@ function updateSliderFill(rangeEl) {
 
 /**
  * Sync a number input with a range slider (bidirectional).
- * Clamps input value within [min, max].
+ * Invalid typed values remain visible and do not move the slider.
  */
 function syncInputSlider(inputEl, rangeEl, min, max, onUpdate) {
   if (!inputEl || !rangeEl) return;
 
   function syncFromInput() {
-    let val = parseFloat(inputEl.value);
-    if (isNaN(val)) return;
-    val = Math.min(max, Math.max(min, val));
-    inputEl.value = val;
+    const val = parseFloat(inputEl.value);
+    if (!inputEl.value || isNaN(val)) {
+      showInputError(inputEl, 'Please enter a valid number');
+      return;
+    }
+    if (val < min || val > max) {
+      showInputError(inputEl, val < min
+        ? `Value must be at least ${min}`
+        : `Value cannot exceed ${max}`);
+      return;
+    }
+
+    clearInputError(inputEl);
     rangeEl.value = val;
     updateSliderFill(rangeEl);
     if (typeof onUpdate === 'function') onUpdate();
   }
 
   function syncFromSlider() {
-    let val = parseFloat(rangeEl.value);
+    const val = parseFloat(rangeEl.value);
     if (isNaN(val)) return;
     inputEl.value = val;
+    clearInputError(inputEl);
     updateSliderFill(rangeEl);
     if (typeof onUpdate === 'function') onUpdate();
   }
@@ -102,9 +112,9 @@ function syncTenureInputs(yearsId, extraMoId, sliderId, minMonths, maxMonths, de
   if (!yearsEl || !moEl || !sliderEl) return;
 
   function getTotalMonths() {
-    const y = Math.max(0, parseInt(yearsEl.value)  || 0);
-    const m = Math.max(0, parseInt(moEl.value)      || 0);
-    return y * 12 + m;
+    const y = Number(yearsEl.value);
+    const m = Number(moEl.value);
+    return { years: y, months: m, total: y * 12 + m };
   }
 
   function setFromTotal(total) {
@@ -112,12 +122,44 @@ function syncTenureInputs(yearsId, extraMoId, sliderId, minMonths, maxMonths, de
     yearsEl.value  = Math.floor(total / 12);
     moEl.value     = total % 12;
     sliderEl.value = total;
+    clearInputError(yearsEl);
+    clearInputError(moEl);
     updateSliderFill(sliderEl);
     if (typeof onUpdate === 'function') onUpdate(total);
   }
 
-  yearsEl.addEventListener('input',  () => setFromTotal(getTotalMonths()));
-  moEl.addEventListener('input',     () => setFromTotal(getTotalMonths()));
+  function syncFromInputs() {
+    const values = getTotalMonths();
+    const yearsValid = yearsEl.value !== '' && Number.isInteger(values.years) &&
+      values.years >= 0 && values.years <= parseInt(yearsEl.max, 10);
+    const monthsValid = moEl.value !== '' && Number.isInteger(values.months) &&
+      values.months >= 0 && values.months <= parseInt(moEl.max, 10);
+
+    clearInputError(yearsEl);
+    clearInputError(moEl);
+    if (!yearsValid) {
+      showInputError(yearsEl, `Years must be between 0 and ${yearsEl.max}`);
+    }
+    if (!monthsValid) {
+      showInputError(moEl, `Months must be between 0 and ${moEl.max}`);
+    }
+    if (!yearsValid || !monthsValid) return;
+
+    if (values.total < minMonths || values.total > maxMonths) {
+      showInputError(values.total < minMonths ? moEl : yearsEl,
+        `Time period must be between ${minMonths} and ${maxMonths} months`);
+      return;
+    }
+
+    clearInputError(yearsEl);
+    clearInputError(moEl);
+    sliderEl.value = values.total;
+    updateSliderFill(sliderEl);
+    if (typeof onUpdate === 'function') onUpdate(values.total);
+  }
+
+  yearsEl.addEventListener('input', syncFromInputs);
+  moEl.addEventListener('input', syncFromInputs);
   sliderEl.addEventListener('input', () => setFromTotal(parseInt(sliderEl.value) || minMonths));
 
   // Initialise with defaults
@@ -142,8 +184,13 @@ function hide(el) {
 
 function showInputError(inputEl, message) {
   if (!inputEl) return;
-  inputEl.classList.add('border-red-500', 'ring-red-200');
-  inputEl.classList.remove('border-gray-300');
+  inputEl.setAttribute('aria-invalid', 'true');
+  inputEl.classList.add('text-red-700');
+  const control = inputEl.parentElement;
+  if (control) {
+    control.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+    control.classList.remove('border-indigo-200');
+  }
   // Look for a field-error sibling
   const parent = inputEl.closest('.input-group') || inputEl.parentElement;
   if (parent) {
@@ -154,8 +201,13 @@ function showInputError(inputEl, message) {
 
 function clearInputError(inputEl) {
   if (!inputEl) return;
-  inputEl.classList.remove('border-red-500', 'ring-red-200');
-  inputEl.classList.add('border-gray-300');
+  inputEl.removeAttribute('aria-invalid');
+  inputEl.classList.remove('text-red-700');
+  const control = inputEl.parentElement;
+  if (control) {
+    control.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+    if (control.classList.contains('bg-indigo-50')) control.classList.add('border-indigo-200');
+  }
   const parent = inputEl.closest('.input-group') || inputEl.parentElement;
   if (parent) {
     let errorEl = parent.querySelector('.field-error');
