@@ -158,6 +158,7 @@
         </div>
         <input type="range" id="sip-increase-pct-range" min="0" max="100" step="0.5" value="10">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>0%</span><span>100%</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Return Rate -->
@@ -165,19 +166,19 @@
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-medium text-gray-700" for="sip-rate">Expected Return Rate (p.a.)</label>
           <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5">
-            <input type="number" id="sip-rate" value="12" min="1" max="30" step="0.1"
+            <input type="number" id="sip-rate" value="12" min="1" max="30" step="0.01"
                    inputmode="decimal"
                    class="w-16 bg-transparent text-indigo-700 font-semibold text-sm text-right focus:outline-none">
             <span class="text-indigo-500 text-sm font-medium">%</span>
           </div>
         </div>
-        <input type="range" id="sip-rate-range" min="1" max="30" step="0.1" value="12">
+        <input type="range" id="sip-rate-range" min="1" max="30" step="0.01" value="12">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1%</span><span>30%</span></div>
         <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Tenure: Years + Months -->
-      <div class="mb-6">
+      <div class="input-group mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-2">Time Period</label>
         <div class="flex gap-3 mb-3">
           <div class="flex-1 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
@@ -195,6 +196,7 @@
         </div>
         <input type="range" id="sip-months-range" min="1" max="600" step="1" value="60">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1 Mo</span><span>50 Yr</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <button id="sip-calc-btn"
@@ -324,19 +326,19 @@
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-medium text-gray-700">Expected Return Rate (p.a.)</label>
           <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5">
-            <input type="number" id="ls-rate" value="12" min="1" max="30" step="0.1"
+            <input type="number" id="ls-rate" value="12" min="1" max="30" step="0.01"
                    inputmode="decimal"
                    class="w-16 bg-transparent text-indigo-700 font-semibold text-sm text-right focus:outline-none">
             <span class="text-indigo-500 text-sm font-medium">%</span>
           </div>
         </div>
-        <input type="range" id="ls-rate-range" min="1" max="30" step="0.1" value="12">
+        <input type="range" id="ls-rate-range" min="1" max="30" step="0.01" value="12">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1%</span><span>30%</span></div>
         <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Tenure -->
-      <div class="mb-6">
+      <div class="input-group mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-2">Time Period</label>
         <div class="flex gap-3 mb-3">
           <div class="flex-1 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
@@ -352,6 +354,7 @@
         </div>
         <input type="range" id="ls-months-range" min="1" max="600" step="1" value="60">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1 Mo</span><span>50 Yr</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <button id="ls-calc-btn"
@@ -471,19 +474,19 @@
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-medium text-gray-700">Annual Interest Rate</label>
           <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5">
-            <input type="number" id="fd-rate" value="6.5" min="1" max="15" step="0.1"
+            <input type="number" id="fd-rate" value="6.5" min="1" max="15" step="0.01"
                    inputmode="decimal"
                    class="w-16 bg-transparent text-indigo-700 font-semibold text-sm text-right focus:outline-none">
             <span class="text-indigo-500 text-sm font-medium">%</span>
           </div>
         </div>
-        <input type="range" id="fd-rate-range" min="1" max="15" step="0.1" value="6.5">
+        <input type="range" id="fd-rate-range" min="1" max="15" step="0.01" value="6.5">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1%</span><span>15%</span></div>
         <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Tenure -->
-      <div class="mb-5">
+      <div class="input-group mb-5">
         <label class="block text-sm font-medium text-gray-700 mb-2">Tenure</label>
         <div class="flex gap-3 mb-3">
           <div class="flex-1 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
@@ -499,6 +502,7 @@
         </div>
         <input type="range" id="fd-months-range" min="1" max="120" step="1" value="12">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1 Mo</span><span>10 Yr</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Compounding (cumulative only) -->
@@ -622,19 +626,19 @@
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-medium text-gray-700">Expected Return Rate (p.a.)</label>
           <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5">
-            <input type="number" id="goal-rate" value="12" min="1" max="30" step="0.1"
+            <input type="number" id="goal-rate" value="12" min="1" max="30" step="0.01"
                    inputmode="decimal"
                    class="w-16 bg-transparent text-indigo-700 font-semibold text-sm text-right focus:outline-none">
             <span class="text-indigo-500 text-sm font-medium">%</span>
           </div>
         </div>
-        <input type="range" id="goal-rate-range" min="1" max="30" step="0.1" value="12">
+        <input type="range" id="goal-rate-range" min="1" max="30" step="0.01" value="12">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1%</span><span>30%</span></div>
         <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Tenure -->
-      <div class="mb-6">
+      <div class="input-group mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-2">Time to Achieve Goal</label>
         <div class="flex gap-3 mb-3">
           <div class="flex-1 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
@@ -650,6 +654,7 @@
         </div>
         <input type="range" id="goal-months-range" min="6" max="600" step="1" value="120">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>6 Mo</span><span>50 Yr</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <button id="goal-calc-btn"
@@ -769,19 +774,19 @@
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-medium text-gray-700">Expected Return Rate (p.a.)</label>
           <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5">
-            <input type="number" id="swp-rate" value="10" min="0" max="30" step="0.1"
+            <input type="number" id="swp-rate" value="10" min="0" max="30" step="0.01"
                    inputmode="decimal"
                    class="w-16 bg-transparent text-indigo-700 font-semibold text-sm text-right focus:outline-none">
             <span class="text-indigo-500 text-sm font-medium">%</span>
           </div>
         </div>
-        <input type="range" id="swp-rate-range" min="0" max="30" step="0.1" value="10">
+        <input type="range" id="swp-rate-range" min="0" max="30" step="0.01" value="10">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>0%</span><span>30%</span></div>
         <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <!-- Projection Duration -->
-      <div class="mb-6">
+      <div class="input-group mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-2">Projection Duration</label>
         <div class="flex gap-3 mb-3">
           <div class="flex-1 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">
@@ -797,6 +802,7 @@
         </div>
         <input type="range" id="swp-months-range" min="1" max="600" step="1" value="180">
         <div class="flex justify-between text-xs text-gray-400 mt-1"><span>1 Mo</span><span>50 Yr</span></div>
+        <p class="field-error hidden text-xs text-red-500 mt-1"></p>
       </div>
 
       <button id="swp-calc-btn"
