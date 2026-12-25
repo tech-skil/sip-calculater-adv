@@ -138,6 +138,7 @@ window.SIPCalc = {
     let monthCounter  = 0;
 
     for (let p = 1; p <= periodCount; p++) {
+      const firstMonth = monthCounter + 1;
       const monthsInPeriod  = Math.min(stepMonths, totalMonths - monthCounter);
       let periodInvestment  = 0;
       const valueBeforePeriod = cumulativeValue;
@@ -154,7 +155,7 @@ window.SIPCalc = {
 
       periods.push({
         period:            p,
-        monthsCount:       monthsInPeriod,
+        monthRange:        `${firstMonth}-${monthCounter}`,
         monthlyInvestment: currentInvestment,
         increasePercent:   p === 1 ? 0 : increasePercent,
         periodInvestment,
@@ -192,7 +193,7 @@ window.SIPCalc = {
       tr.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
       tr.innerHTML = `
         <td class="py-3 px-4 text-gray-700 font-medium">${p.period}</td>
-        <td class="py-3 px-4 text-center text-gray-500">${p.monthsCount}</td>
+        <td class="py-3 px-4 text-center text-gray-500">${p.monthRange}</td>
         <td class="py-3 px-4 text-right text-gray-700">${formatCurrency(p.monthlyInvestment)}</td>
         <td class="py-3 px-4 text-right text-blue-600">${p.increasePercent > 0 ? p.increasePercent + '%' : '—'}</td>
         <td class="py-3 px-4 text-right text-gray-600">${formatCurrency(p.periodInvestment)}</td>
